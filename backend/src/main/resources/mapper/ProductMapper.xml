@@ -17,14 +17,22 @@
     </select>
     
     <insert id="insert" parameterType="com.example.manage.entity.Product" useGeneratedKeys="true" keyProperty="id">
-        INSERT INTO product (name, description, price, stock) VALUES (#{name}, #{description}, #{price}, #{stock})
+        INSERT INTO product (name, description, price, stock, low_stock_threshold) VALUES (#{name}, #{description}, #{price}, #{stock}, #{lowStockThreshold})
     </insert>
     
     <update id="update" parameterType="com.example.manage.entity.Product">
-        UPDATE product SET name=#{name}, description=#{description}, price=#{price}, stock=#{stock} WHERE id=#{id}
+        UPDATE product SET name=#{name}, description=#{description}, price=#{price}, stock=#{stock}, low_stock_threshold=#{lowStockThreshold} WHERE id=#{id}
     </update>
     
     <delete id="deleteById">
         DELETE FROM product WHERE id = #{id}
     </delete>
+    
+    <update id="deductStock">
+        UPDATE product SET stock = stock - #{quantity} WHERE id = #{id} AND stock >= #{quantity}
+    </update>
+    
+    <update id="addStock">
+        UPDATE product SET stock = stock + #{quantity} WHERE id = #{id}
+    </update>
 </mapper>

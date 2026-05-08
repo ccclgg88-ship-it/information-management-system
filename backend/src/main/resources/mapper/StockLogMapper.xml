@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.manage.mapper.StockLogMapper">
+    <resultMap id="StockLogResultMap" type="com.example.manage.entity.StockLog">
+        <id property="id" column="id"/>
+        <result property="productId" column="product_id"/>
+        <result property="changeType" column="change_type"/>
+        <result property="changeAmount" column="change_amount"/>
+        <result property="stockAfter" column="stock_after"/>
+        <result property="relatedOrderId" column="related_order_id"/>
+        <result property="operator" column="operator"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="productName" column="product_name"/>
+    </resultMap>
+    
+    <select id="findAll" resultMap="StockLogResultMap">
+        SELECT sl.*, p.name AS product_name 
+        FROM stock_log sl
+        LEFT JOIN product p ON sl.product_id = p.id
+        <where>
+            <if test="productId != null">
+                AND sl.product_id = #{productId}
+            </if>
+            <if test="changeType != null and changeType != ''">
+                AND sl.change_type = #{changeType}
+            </if>
+        </where>
+        ORDER BY sl.created_at DESC
+    </select>
+    
+    <insert id="insert" parameterType="com.example.manage.entity.StockLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO stock_log (product_id, change_type, change_amount, stock_after, related_order_id, operator) 
+        VALUES (#{productId}, #{changeType}, #{changeAmount}, #{stockAfter}, #{relatedOrderId}, #{operator})
+    </insert>
+</mapper>

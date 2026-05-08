@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.manage.mapper.OrderItemMapper">
+    <resultMap id="OrderItemResultMap" type="com.example.manage.entity.OrderItem">
+        <id property="id" column="id"/>
+        <result property="orderId" column="order_id"/>
+        <result property="productId" column="product_id"/>
+        <result property="productNameSnapshot" column="product_name_snapshot"/>
+        <result property="unitPriceSnapshot" column="unit_price_snapshot"/>
+        <result property="quantity" column="quantity"/>
+        <result property="subtotal" column="subtotal"/>
+    </resultMap>
+    
+    <select id="findByOrderId" resultMap="OrderItemResultMap">
+        SELECT * FROM order_item WHERE order_id = #{orderId}
+    </select>
+    
+    <insert id="insert" parameterType="com.example.manage.entity.OrderItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_item (order_id, product_id, product_name_snapshot, unit_price_snapshot, quantity, subtotal) 
+        VALUES (#{orderId}, #{productId}, #{productNameSnapshot}, #{unitPriceSnapshot}, #{quantity}, #{subtotal})
+    </insert>
+    
+    <delete id="deleteByOrderId">
+        DELETE FROM order_item WHERE order_id = #{orderId}
+    </delete>
+</mapper>
