@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.manage.mapper.OrderItemMapper">
+    <select id="findByOrderId" resultType="com.example.manage.entity.OrderItem">
+        SELECT * FROM order_item WHERE order_id = #{orderId}
+    </select>
+
+    <insert id="insert" parameterType="com.example.manage.entity.OrderItem" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO order_item (order_id, product_id, product_name_snapshot, unit_price_snapshot, quantity, subtotal)
+        VALUES (#{orderId}, #{productId}, #{productNameSnapshot}, #{unitPriceSnapshot}, #{quantity}, #{subtotal})
+    </insert>
+
+    <insert id="batchInsert" parameterType="java.util.List">
+        INSERT INTO order_item (order_id, product_id, product_name_snapshot, unit_price_snapshot, quantity, subtotal)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.orderId}, #{item.productId}, #{item.productNameSnapshot}, #{item.unitPriceSnapshot}, #{item.quantity}, #{item.subtotal})
+        </foreach>
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM order_item WHERE id = #{id}
+    </delete>
+</mapper>
